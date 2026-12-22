@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Avaiter Footage branding and UI design visual">
+  <defs>
+    <linearGradient id="bgV" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1026"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bgV)"/>
+  <circle cx="530" cy="85" r="120" fill="#2563eb" opacity="0.24"/>
+  <circle cx="120" cy="335" r="115" fill="#e83e6b" opacity="0.18"/>
+  <!-- UI Window Mockup -->
+  <g transform="translate(76, 54)">
+    <rect width="488" height="292" rx="16" fill="#0f172a" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+    <!-- Top Bar -->
+    <circle cx="24" cy="22" r="5" fill="#e83e6b"/>
+    <circle cx="42" cy="22" r="5" fill="#f5b718"/>
+    <circle cx="60" cy="22" r="5" fill="#0d9488"/>
+    <rect x="170" y="15" width="150" height="14" rx="7" fill="rgba(255,255,255,0.08)"/>
+    <line x1="0" y1="44" x2="488" y2="44" stroke="rgba(255,255,255,0.08)"/>
+    <!-- Video Preview Frame -->
+    <rect x="22" y="62" width="290" height="164" rx="12" fill="#1e293b"/>
+    <circle cx="167" cy="144" r="30" fill="#e83e6b"/>
+    <polygon points="159,131 183,144 159,157" fill="#ffffff"/>
+    <!-- Timeline Strip -->
+    <rect x="22" y="240" width="444" height="32" rx="8" fill="#1e293b"/>
+    <rect x="34" y="248" width="110" height="16" rx="4" fill="#2563eb"/>
+    <rect x="152" y="248" width="145" height="16" rx="4" fill="#0d9488"/>
+    <rect x="305" y="248" width="90" height="16" rx="4" fill="#e83e6b"/>
+    <line x1="210" y1="236" x2="210" y2="276" stroke="#f5b718" stroke-width="2.5"/>
+    <!-- Right Panel: Brand Mark + Specs -->
+    <rect x="328" y="62" width="138" height="164" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)"/>
+    <polygon points="397,86 422,130 372,130" fill="none" stroke="#f5b718" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="397" cy="116" r="6" fill="#e83e6b"/>
+    <text x="397" y="158" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#ffffff">Avaiter</text>
+    <text x="397" y="176" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#94a3b8" letter-spacing="2">FOOTAGE UI</text>
+    <rect x="348" y="194" width="98" height="10" rx="5" fill="#2563eb" opacity="0.8"/>
+  </g>
+</svg>

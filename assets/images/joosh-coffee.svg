@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Joosh Coffee brand guideline visual">
+  <defs>
+    <linearGradient id="bgJ" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c1810"/>
+      <stop offset="100%" stop-color="#4e2a1b"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bgJ)"/>
+  <circle cx="520" cy="330" r="140" fill="#f59e0b" opacity="0.16"/>
+  <circle cx="110" cy="60" r="95" fill="#e83e6b" opacity="0.12"/>
+  <!-- Social Post Card -->
+  <g transform="translate(88, 62)">
+    <rect width="230" height="276" rx="18" fill="#fdf8f2"/>
+    <rect x="16" y="16" width="198" height="168" rx="12" fill="#f59e0b"/>
+    <!-- Stylized Coffee Cup -->
+    <path d="M74 88 H156 L146 146 C144 156 135 162 125 162 H105 C95 162 86 156 84 146 Z" fill="#2c1810"/>
+    <path d="M153 98 C172 98 172 130 150 132" fill="none" stroke="#2c1810" stroke-width="7" stroke-linecap="round"/>
+    <path d="M100 72 Q94 58 104 48 M120 70 Q114 54 124 44 M138 72 Q132 58 142 48" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <text x="20" y="216" font-family="Georgia, serif" font-size="22" font-weight="800" fill="#2c1810">Joosh Coffee</text>
+    <text x="20" y="238" font-family="sans-serif" font-size="11" font-weight="600" fill="#8b5a3c" letter-spacing="1.5">BRAND GUIDELINE &amp; SOCIAL</text>
+    <rect x="20" y="252" width="66" height="6" rx="3" fill="#e83e6b"/>
+    <rect x="92" y="252" width="38" height="6" rx="3" fill="#f59e0b"/>
+  </g>
+  <!-- Guideline Spec Cards -->
+  <g transform="translate(348, 82)">
+    <rect width="204" height="106" rx="14" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.18)"/>
+    <text x="20" y="36" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#fcd34d">Aa Bb Cc</text>
+    <text x="20" y="60" font-family="sans-serif" font-size="11" fill="#f3e8dd">Primary Display Typography</text>
+    <rect x="20" y="76" width="120" height="6" rx="3" fill="#fcd34d" opacity="0.7"/>
+
+    <rect y="126" width="204" height="106" rx="14" fill="#d97706"/>
+    <circle cx="42" cy="179" r="20" fill="#2c1810"/>
+    <circle cx="92" cy="179" r="20" fill="#fdf8f2"/>
+    <circle cx="142" cy="179" r="20" fill="#e83e6b"/>
+    <text x="22" y="148" font-family="sans-serif" font-size="10" font-weight="700" fill="#fff7ed" letter-spacing="2">COLOR SYSTEM</text>
+  </g>
+</svg>
