@@ -296,6 +296,7 @@
       const modalTools = document.getElementById('modal-tools');
       const modalRole = document.getElementById('modal-role');
       const modalLink = document.getElementById('modal-link');
+      const modalPreview = document.getElementById('modal-preview');
       const modalGallery = document.getElementById('modal-gallery');
       const modalStageImg = document.getElementById('modal-stage-img');
       const modalThumbs = document.getElementById('modal-thumbs');
@@ -318,7 +319,16 @@
         });
       }
 
-      function openModal(card) {
+      document.querySelectorAll('[data-preview-pending="true"]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          if (btn.getAttribute('data-preview-pending') === 'true') {
+            e.preventDefault();
+            showToast('Live preview link pending — paste your Vercel URL to activate!');
+          }
+        });
+      });
+
+      async function openModal(card) {
         const title = card.getAttribute('data-title') || '';
         const cat = card.getAttribute('data-category-label') || '';
         const year = card.getAttribute('data-year') || '';
@@ -328,8 +338,11 @@
         const role = card.getAttribute('data-role') || '';
         const link = card.getAttribute('data-link') || '';
         const linkText = card.getAttribute('data-link-label') || 'View Profile';
+        const previewUrl = card.getAttribute('data-preview-url') || '';
+        const previewPending = card.getAttribute('data-preview-pending') === 'true';
         const galleryRaw = card.getAttribute('data-gallery') || '';
         const codeId = card.getAttribute('data-code-id') || '';
+        const codeSrc = card.getAttribute('data-code-src') || '';
         const codeFilename = card.getAttribute('data-filename') || 'script.py';
 
         modalTitle.textContent = title;
@@ -381,14 +394,26 @@
           }
         }
 
-        // Source Code Viewer
+        // Source Code Viewer (prefers live fetch of /code/*.py, falls back to inline script)
         if (modalCodeWrap && modalCodePre && modalCodeFilename) {
           const codeEl = codeId ? document.getElementById(codeId) : null;
-          if (codeEl) {
-            currentCodeText = codeEl.textContent.replace(/^\n+|\n+$/g, '');
+          if (codeSrc || codeEl) {
             modalCodeFilename.textContent = codeFilename;
-            modalCodePre.textContent = currentCodeText;
             modalCodeWrap.style.display = 'block';
+            let loaded = '';
+            if (codeSrc && window.location.protocol !== 'file:') {
+              try {
+                const res = await fetch(encodeURI(codeSrc));
+                if (res.ok) loaded = await res.text();
+              } catch {
+                // fallback to inline snippet
+              }
+            }
+            if (!loaded && codeEl) {
+              loaded = codeEl.textContent;
+            }
+            currentCodeText = loaded.replace(/^\n+|\n+$/g, '');
+            modalCodePre.textContent = currentCodeText;
           } else {
             currentCodeText = '';
             modalCodeWrap.style.display = 'none';
@@ -402,6 +427,20 @@
           span.textContent = t;
           modalTools.appendChild(span);
         });
+
+        if (modalPreview) {
+          if (previewUrl) {
+            modalPreview.href = previewUrl;
+            modalPreview.removeAttribute('data-preview-pending');
+            modalPreview.style.display = 'inline-flex';
+          } else if (previewPending) {
+            modalPreview.href = '#preview-pending';
+            modalPreview.setAttribute('data-preview-pending', 'true');
+            modalPreview.style.display = 'inline-flex';
+          } else {
+            modalPreview.style.display = 'none';
+          }
+        }
 
         if (link && status !== 'coming-soon') {
           modalLink.href = link;
